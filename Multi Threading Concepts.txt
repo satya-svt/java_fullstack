@@ -1,0 +1,190 @@
+Multi Threading Concepts:
+
+What is a Program?
+Set of Instructions/Events to perform specific task.
+
+What is a Process?
+Program which is under execution.
+
+What is a Thread?
+A Thread is a single unit and instance of a process.
+
+public class Test {
+    public static void main(String[] args){
+       System.out.println("Hello World");
+    }
+}
+
+This is a program, where main is a thread.
+In Java, we can create thread using:
+1. Thread class can be used in Single inheritance
+2. Runnable interface can be used in Multiple inheritance
+
+
+Simple methods for tracking the Thread:
+currentThread()
+getName()
+threadId()
+getPriority()
+isAlive()
+getState()
+
+What are the different states in Thread?
+NEW: Created, not started, new Thread();
+RUNNABLE: ready to run, start()
+BLOCKED: waiting for a monitor lock, 
+WAITING: Waiting indefinitely, wait(), join()
+TIMED_WAITING: Waiting with a timeout, sleep(ms), wait(ms), join(ms)
+TERMINATED: Finished (normally or via exception), run() return.
+
+
+
+class ThreadDemo extends Thread{
+   @Override
+   public void run(){
+       for(int i=0;i<5;i++){
+          System.out.println("Child Thread " +i);
+       }       
+   }
+}
+public class Test {
+    public static void main(String[] args){
+       ThreadDemo t1=new ThreadDemo();
+       t1.start();
+       try{
+       t1.join();
+       }
+       catch(Exception e){
+          System.out.println(e.getMessage());
+       }
+       for(int i=0;i<5;i++){
+          System.out.println("Main Thread " +i);
+       }
+   }
+}
+
+Example 4:
+public class Test {
+    public static void main(String[] args) throws InterruptedException{
+       Thread t=new Thread(() ->  System.out.println("Thread is Running"));
+        System.out.println(t.getState());
+        t.start();
+        System.out.println(t.getState());
+        t.join();
+        System.out.println(t.getState());
+   }
+}
+
+Example 5:
+public class Test {
+    public static void main(String[] args) throws InterruptedException{
+       for(int i=1;i<=5;i++){
+          System.out.println("    " + i);
+          Thread.sleep(1000);
+        }
+    }
+}
+
+We can set the priorities of Thread between 1 to 10.
+MIN_PRIORITY  1
+NORM_PRIORITY 5
+MAX_PRIORITY 10
+
+public class Test {
+    public static void main(String[] args){
+        Thread t1=new Thread();
+        Thread t2=new Thread();
+        Thread t3=new Thread();
+        t2.setPriority(Thread.MAX_PRIORITY);
+        t1.setPriority(Thread.MIN_PRIORITY);
+        t3.setPriority(5);
+        System.out.println(t1.getPriority());
+        System.out.println(t2.getPriority());
+        System.out.println(t3.getPriority());
+    }
+}
+
+
+Example for isAlive():
+public class Test {
+    public static void main(String[] args) throws InterruptedException{
+        Thread t=new Thread(()->{ try{ Thread.sleep(2000); } catch(InterruptedException e){}});
+         System.out.println(t.isAlive());
+         t.start();
+         System.out.println(t.isAlive());
+         t.join();
+         System.out.println(t.isAlive());
+    }
+}
+
+What is a Daemon Thread?
+
+
+Thread.setDaemon(true/false)
+Thread.isDaemon()
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException{
+        Thread t=new Thread(()->{},"Game");
+         t.setDaemon(true);
+        t.start();
+         System.out.println(t.getName());
+         System.out.println(t.isDaemon());
+    }
+}
+
+
+Runnable Interface example:
+class RunnableDemo implements Runnable{
+   public void run(){
+      for(int i=0;i<=5;i++)
+           System.out.println(Thread.currentThread().getName());
+   }
+}
+public class Test {
+    public static void main(String[] args){
+        RunnableDemo r=new RunnableDemo();
+        Thread t1=new Thread(r);
+        Thread t2=new Thread(r);
+        t1.start();
+        t2.start();        
+    }
+}
+
+Synchronized will allows only one thread at a time to execute this method at the same object. It uses an internal mechanism called Object monitor(lock)
+
+class Bank{
+   int balance = 100000;
+   synchronized void withdraw(int amount){
+       System.out.println(Thread.currentThread().getName());
+       if(balance >= amount){
+       System.out.println(Thread.currentThread().getName());
+
+           balance-=amount;
+       System.out.println(balance);
+       }
+       else{
+           System.out.println("Insufficient Balance");
+       }
+
+    }
+ }
+class Customer extends Thread{
+    Bank account;
+    Customer(Bank account,String name){
+        super(name);
+        this.account= account;
+     }
+     public void run(){
+           account.withdraw(75000);
+     }
+}
+public class Test{
+   public static void main(String[] args){
+     Bank bank=new Bank();
+     Customer t1=new Customer(bank,"Hari");
+     Customer t2=new Customer(bank,"Ravi");
+     t1.start();
+     t2.start();
+   }
+}

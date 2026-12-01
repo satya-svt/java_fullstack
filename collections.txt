@@ -1,0 +1,405 @@
+Collections in Java:
+Collection is a set of objects.
+
+Array has a fixed size, primitive datatypes, insertion/deletion/search we do manually, Arrays.sort(), This is not a framework
+Collection is dynamic, objects, insertion/deletion/search using built-in methods, Collections.sort(), this is a framework.
+
+Vectors are like Dynamic Arrays introduce much earlier than collections in Java (1.0).
+Collection is an interface extends Iterable. 
+Collection is extended to List, Set, Queue, Deque which are interfaces
+Set: which will not allow duplicates. HashSet, LinkedHashSet, TreeSet implements SortedSet
+List: collection of objects: ArrrayList, LinkedList, Vector, Stack
+Queue: PriorityQueue, ArrayQueue
+Map is not a collection: it contains key value pair.
+
+
+Collection Interface:
+add()  adds an element
+addAll() adds multiple elements
+remove() deletes an element
+removeAll() deletes multiple elements
+retainAll() retains common elemnts
+contain() checks whether elements exists or not
+containAll() check whether all elements exists or not
+size() returns number of elements
+isEmpty() checks whether collection is empty
+clear() removes all elements
+toArray() converts collection into an array
+iterator() returns an iterator
+
+Example 01:
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+       Collection<Integer> arr= new ArrayList<>();
+      arr.add(10);
+      arr.add(20);
+      arr.add(30);
+      System.out.println(arr);
+      arr.remove(20);
+      System.out.println(arr);
+      System.out.println(arr.size());
+      System.out.println(arr.contains(20));
+      
+    }
+}
+
+List: collection of objects, ordered, indexed, Duplicates are allowed.
+get(index), set(index,val), add(index,val) and remove(index)
+
+ArrayList backed by a resizable array. 
+get(index) O(1)
+add(value) : O(1)
+add(index,val) and 0<=index < arr.size() shifting will be done O(n)
+remove(val), remove(index) shifting will be done O(n)
+iteration is very fast in arraylist
+
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+       List<String> arr= new ArrayList<>();
+       System.out.println(arr.size());
+       arr.add("Hari"); //0
+       arr.add("Ravi"); //1
+       arr.add("Sai");   //2
+       System.out.println(arr);
+       arr.add(1,"Tarun");
+       System.out.println(arr);
+       System.out.println(arr.get(2));
+       arr.set(3,"Firoz");
+       System.out.println(arr);
+       arr.remove(2);
+       System.out.println(arr);
+
+    }
+}
+
+LinkedList is backed by Double Linked List. Each object will hold element plus two pointers for holding previous and next objects.
+addFirst()
+addLast()
+removeFirst()
+removeLast()
+get(index) : O(n)
+Iteration: slower than the ArrayList
+
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+       List<String> list= new LinkedList<>();
+       list.add("Ravi");
+       list.addFirst("Sai");
+       list.addLast("Hari");
+       System.out.println(list);
+       list.removeFirst();
+       list.removeLast();
+       System.out.println(list);
+    }
+}
+
+When to us ArrayList, LinkedList
+Use ArrayList by default, use LinkedList only if you want fast retrieval of head/tail elements
+
+
+Set: Collection of objects, no duplicates.
+Equality is determined by equals() and hashCode().
+HashSet: backed data structure is Hash table. no order of insertion/deletion are guaranteed.
+add, contains, remove O(1)
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+       Set<String> s=new HashSet<>();
+       s.add("Hari");
+       s.add("Ravi");
+       s.add("Sai");
+       s.add("Ravi");
+       System.out.println(s);
+       System.out.println(s.contains("Sai"));   
+   }
+}
+
+LinkedHashSet: backed data structure is linked list. Maintains order of insertions. Slower than HashSet.
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+       Set<String> s=new LinkedHashSet<>();
+       s.add("Hari");
+       s.add("Ravi");
+       s.add("Sai");
+       s.add("Ravi");
+       System.out.println(s);
+       System.out.println(s.contains("Sai"));   
+   }
+}
+
+TreeSet: backed data structure is Red-black trees (Balanced BST).
+Elements are kept in natural sorted order.
+add, contains, remove - O(log n)
+TreeSet will not allow null values.
+
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+       TreeSet<Integer> s=new TreeSet<>();
+       s.add(8);
+       s.add(2);
+       s.add(8);
+       s.add(5);
+       System.out.println(s);
+       System.out.println(s.first());
+       System.out.println(s.last());
+       System.out.println(s.higher(3));
+       System.out.println(s.lower(8));
+       s.pollFirst();
+       System.out.println(s);
+       s.pollLast();
+       System.out.println(s);
+   }
+}
+
+Vectors: dynamic arrays similar to ArrayList.
+Every method in vectors are synchronized.
+
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+       Vector<Integer> s=new Vector<>();
+       s.add(8);
+       s.add(2);
+       s.add(8);
+       s.add(5);
+       s.add(8);
+       s.add(2);
+       s.add(8);
+       s.add(5);
+       s.add(8);
+       s.add(2);
+       s.add(8);
+       s.add(5);
+       System.out.println(s);
+       System.out.println(s.capacity());
+   }
+}
+
+Queue follows FIFO
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+       Queue<Integer> q=new LinkedList<>();
+       q.offer(10);
+       q.offer(20);
+       q.offer(30);
+       System.out.println(q);
+       System.out.println(q.peek());
+       System.out.println(q.poll());
+       System.out.println(q);
+   }
+}
+
+PriorityQueue: insertions are not done based on values, but based on priority. basically it considers the smallest elements first (Min-heap).
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+       PriorityQueue<Integer> q=new PriorityQueue<>();
+       q.offer(50);
+       q.offer(20);
+       q.offer(80);
+       q.offer(30);
+       q.offer(10);
+       System.out.println(q);
+   }
+}
+
+We can operate them in Max-heap using comparator
+Find the sum of k smallest elements from a list. 
+import java.util.*;
+import java.util.Scanner;
+public class Test{
+    public static void main(String[] args){
+       Scanner sc=new Scanner(System.in);
+       int n=sc.nextInt();
+       int k=sc.nextInt();
+       PriorityQueue<Integer> q=new PriorityQueue<>(Comparator.reverseOrder());
+       for(int i=0;i<n;i++){
+             q.offer(sc.nextInt());  
+        }       
+        int sum=0;
+        for(int i=0;i<k;i++){
+           sum+=q.poll();
+        }
+        System.out.println(sum);
+   }
+}
+
+Deque: Double ended queue where insertion/deletion are done from both the ends.
+import java.util.*;
+import java.util.Scanner;
+public class Test{
+    public static void main(String[] args){
+       Deque<Integer> q=new ArrayDeque<>();
+       q.addFirst(5);
+       q.addLast(3);
+       q.addFirst(4);
+       q.addLast(2);
+       System.out.println(q);
+       q.removeFirst();
+       q.removeLast();
+       System.out.println(q);
+   }
+}
+
+ArrayDeque is a resizable-array of Deque
+To implement stacks, queue, BFS traversal.
+
+import java.util.*;
+import java.util.Scanner;
+public class Test{
+    public static void main(String[] args){
+       Deque<Integer> stack=new ArrayDeque<>();
+       stack.push(10);
+       stack.push(20);
+       stack.push(30);
+       System.out.println(stack);
+       System.out.println(stack.peek());
+       System.out.println(stack.pop());
+       System.out.println(stack);
+   }
+}
+
+ArrayDeque will not permit null elements.
+
+Map Interface: stores data in key-value pairs.
+keys must be unique, must map with atleast one value.
+Values can be duplicates.
+The value retrieval will be done using keys.
+
+get()
+put()
+getOrDefault()
+remove()
+containsKey()
+containsValue()
+keySet()
+entrySet()
+putIfAbsent()
+replace
+computeIfAbsent
+merge
+
+HashMap
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+	HashMap<Integer, String> students = new HashMap<>();
+        students.put(101,"Ravi");
+        students.put(102,"Hari");
+        students.put(103,"Sai");
+        students.put(102,"Kumar");
+        System.out.println(students);
+        System.out.println(students.get(103));
+        System.out.println(students.getOrDefault(104,"Hema"));
+        System.out.println(students.keySet());
+        System.out.println(students.values());
+        students.putIfAbsent(105,"Tarun");
+        System.out.println(students);
+   }
+}
+
+LinkedHashMap: Stores key-values pair and maintains order of insertion.
+backend data structure implementation is Double linked list.
+
+TreeMap: stores key-value pairs, where keys are sorted
+Data structure is Red-black trees
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+	TreeMap<Integer, String> students = new TreeMap<>();
+        students.put(103,"Ravi");
+        students.put(101,"Hari");
+        students.put(102,"Sai");
+        students.put(102,"Kumar");
+        System.out.println(students);
+        System.out.println(students.get(103));
+        System.out.println(students.getOrDefault(104,"Hema"));
+        System.out.println(students.keySet());
+        System.out.println(students.values());
+        students.putIfAbsent(105,"Tarun");
+        System.out.println(students);
+   }
+}
+
+
+Iterables:
+
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+	ArrayList<Integer> arr = new ArrayList<>();
+        arr.add(10); 
+        arr.add(20);
+        arr.add(30);
+        for(int i=0;i<arr.size();i++){
+           System.out.print(arr.get(i) + " ");
+        }
+        System.out.println();
+        for(int val: arr){
+           System.out.print(val+" ");
+        }
+        Iterator<Integer> itr=arr.iterator();
+        System.out.println();
+        while(itr.hasNext()){
+            int val=itr.next();
+            System.out.print(val+" ");
+       }
+   }
+}
+
+
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+	List<Integer> arr = new ArrayList<>();
+        arr.add(10); 
+        arr.add(20);
+        arr.add(30);
+        for(int i=0;i<arr.size();i++){
+           System.out.print(arr.get(i) + " ");
+        }
+        System.out.println();
+        for(int val: arr){
+           System.out.print(val+" ");
+        }
+        ListIterator<Integer> itr=arr.listIterator();
+        System.out.println();
+        while(itr.hasNext()){
+            int val=itr.next();
+            System.out.print(val+" ");
+       }
+       System.out.println();
+        while(itr.hasPrevious()){
+            int val=itr.previous();
+            System.out.print(val+" ");
+       }
+   }
+}
+
+Some other collection methods:
+import java.util.*;
+public class Test{
+    public static void main(String[] args){
+	ArrayList<Integer> arr = new ArrayList<>();
+        arr.add(50);
+        arr.add(10);
+        arr.add(30);
+        arr.add(40);
+        arr.add(40);
+        arr.add(20);
+        System.out.println(arr);
+        Collections.sort(arr);
+        System.out.println(arr);
+        Collections.reverse(arr);
+        System.out.println(arr);
+        System.out.println(Collections.min(arr) + "  "+ Collections.max(arr));
+        System.out.println(Collections.frequency(arr,40));
+   }
+}
+

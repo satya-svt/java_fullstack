@@ -1,0 +1,580 @@
+What is a class? Blueprint/template
+What is an Object? instance of class
+
+How to find the address of an object?
+System.identityHashCode(object);
+Does it returns a physical address from RAM.
+No
+
+Student s1;  //s1 is a reference for a Student class object
+Student s1 = null; //s1 does Nothing
+s1.name = "Hari"; //NullPointerException
+
+Student s1=new Student(); //memory was allocated in heap
+s1.name = "Hari";  // this is allowed
+
+Student s1;
+s1=new Student();  //Valid
+
+What is a Constructor? how it is different from Method?
+Similar to method but not exactly same
+name of constructor == class name
+name of method == any valid name but not class name
+constructor will not have a return type including void.
+method can return.
+
+***What is "this" ?
+this is used to refer the current object.
+
+What are sub classes or inner class?
+
+What is Inheritance?
+A Mechanism through which derived class gets the properties of base class.
+class Child extends Parent (where Parent is a class)
+class Child implements Parent (Where Parent is an interface)
+interface Child extends Parent (where Parent is an interface)
+
+Why Inheritance?
+common functionalities from both trainer and student are collected and created a new class called person. because trainer is a person and student is a person. But trainer and student are two distinct classes.
+
+Is-a Relationship Inheritance
+Student is a person
+Lion is a Animal
+Car is a Vehicle
+
+Has-a Relationship composition
+Car has a Engine
+Bag has a Book
+
+What are the different types of Inheritance and what java supports?
+There are five types of inheritance:
+1. Single
+2. Multilevel
+3. Hierarchal 
+4. Multiple
+5. Hybrid
+
+Java supports single, multilevel and hierarchal using java class
+Java does support multiple inheritance using interfaces. but not using classes
+
+
+Does constructor of parent class is inherited to child class or not?
+No.
+
+Why parent constructor executes first?
+Java automatically inserts a call to its superclass no-arguments constructor.
+
+What are the uses of super keyword in java?
+There are three uses:
+1. can call parent constructor: super(), super(arg**)
+2. can call parent members: super.name, super.age
+3. can call parent methods: super.display();
+
+
+***What is method Overriding?
+Child class provides its own implementation of an Parent instance methods.
+
+What are the rules for Method Overriding?
+Rule 1: names of both parent and child must be same
+Rule 2: return type must be same.
+Rule 3: Access can be reduced
+Rule 4: private, final and static methods of parent can not be overridden
+
+What is Polymorphism?
+Poly - many
+morph - change/forms
+One class can behave like other classes.
+
+What is polymorphism?
+One object can behave like other.
+
+Why polymorphism?
+write a code against a base type, java will figure out the correct behaviour at runtime.
+
+Why @Override Annotation is mandate?
+No.
+
+Is recommended? and Why?
+Yes, To tell the compiler that the child method is overriding the parent method. if parent method is not matching with child methods then compiler throws exception.
+
+What are the different types of Polymorphism?
+1. Compile time (Static) Method overloading
+methods within the class can have same name but with different parameters (type/number). 
+return type can be anything. Access modifiers can be anything
+
+2. Runtime (Dynamic) Method Overriding 
+actual and formal argument lists must be of same length
+return type of child class method and parent class method must be compatible with each other. Private access cannot be overridden.
+overridden method is final. static methods cannot be overridden.
+
+Interfaces are the most powerful tool for polymorphism. Why?
+They allow unrelated classes to share behaviour. 
+
+***Is class members of parent are overridden or not?
+No, Class members/fields uses the reference type's version. Only methods are dynamically dispatched. 
+
+Are constructors overridden?
+No, we can not create a two classes with the same name. So we can not have same constructor names in two different classes.
+Constructor are not inherited. But constructors can call subclass overridden methods. "Avoid calling overridden methods from constructor".
+
+Can you give a real time best example for Polymorphism?
+In java Collections we have sort method, what is the default sorting mechanism used. Tim sort (arr[]), quick sort with double pivot.
+
+
+What is an Abstract class?
+A class that cannot be instantiated on its own. subclass must extends to instantiate the abstract parent class.
+In abstract class we can have abstract methods and concrete methods.
+Constructor and members can be written in abstract class.
+but final, private and static method can be there but cannot be overrrident.
+
+abstract class Name{
+
+}
+
+Can we have main method inside an Abstract class.
+Yes,
+
+Why we need this abstract classes?
+Concrete class: Every method will have body of implementation.
+Interface: Non of the methods are implemented.
+abstract class: Say if you're not sure about the implementation of some methods you can abstract and implement them later.
+
+
+Vehicle: Engine, Wheels, Steering, Seats, abstract Traffic control system
+
+In abstract class, if we have an abstract method and child class inherits the abstract class but the abstract method was not overridden. What happens here?
+Compile time Enforcement: The compiler forces every non-abstract method from subclass to implement all inherited abstract methods.
+Error: Child class is not abstract and does not override abstract method show() from abstract class.
+
+
+Can an Abstract class inherits another abstract class?
+Yes. 
+
+***What happens if multilevel inheritance is done in abstract classes?
+Every parent class passes its abstract methods to their subclasses until implemented.
+
+What a abstract class have?
+Abstract class can have all that similar to concrete class and also abstract methods.
+
+Why constructors are essential in abstract class
+In Abstract class we have some members/fields that must be initialized so we use constructors to do this. which reduces the burden on subclasses. 
+
+What are the rules for constructor from Abstract class?
+Constructors are called using super, And call to super must be first statement in constructor.
+Cannot be abstract - constructors are never overridden 
+Cannot be final - constructors are never overridden
+Can be private- It is legal to have private constructor. super can not call the private constructor.
+Can be protected.
+
+Can we have abstract class with constructors and without abstract method?
+Yes
+
+What happens when we don't have abstract methods inside the abstract class?
+This still provides a common base methods. "This class is not meant to be used as-is extend the class first". 
+Technically we can make them final. Only within Abstract class we can call these methods.
+
+What is an Interface?
+Interface is a pure contract not like concrete class.
+Interface defines "what" a type must be able to do. But "not how" to do.
+methods are by default public and abstract which has no implementation.
+
+In Java 8, default/static methods, has implementation and inherited directly.
+
+
+Fields/members inside the interfaces are public, final, static, it is recommended to assign a value to avoid nulls. 
+
+What an interface carries?
+Similar to class. 
+[access] interface InterfaceName extends OtherInterfaces,...{
+   //fields/constants (public, final, static)
+   //abstract methods e.g., void display(); (public, abstract)
+   //default methods (public, Java 8+)
+   //private  methods (Java 9+)
+   //static methods (they cannot be inherited to call need to specify their parent object) (public, Java 8+)
+   //nested types (classes, interface, Enums)
+}
+
+Why interfaces?
+Multiple inheritance
+Loose coupling
+polymorphism across unrelated classes
+API designs
+
+abstract methods which doesn't have an implementation must be overridden by its child class methods
+* No body ;
+* can not be final, static, private or protected. 
+Child class which implements the interface is not abstract and does not override abstract method methodName() in Interface.
+Can throw checked exceptions: void read() throws IOException
+
+interface Vehicle{
+   void start();
+   int wheelCount();
+}
+public class Test implements Vehicle{
+    @Override
+    public void start(){
+        System.out.println("Car started");
+     }
+     @Override
+    public int wheelCount(){
+       return 4;
+    }
+    public static void main(String[] args){
+       Test t=new Test();
+        t.start();
+        System.out.println(t.wheelCount());
+    }
+}
+
+default methods (public, Java 8+) has a body. interface inherit it automatically. implicitly public (can't be private or protected)
+Can be overridden by implementing classes
+can call abstract methods defined in the same interface, private/static methods also.
+Can not be final, private or static
+
+interface Greeting{
+   String name();
+   default void sayHello(){
+      System.out.println("Hello, "+name() + "!");
+   }
+}
+class EnglishPerson implements Greeting{
+ @Override
+ public String name(){
+      return "Hari";
+ }
+}
+class HindiPerson implements Greeting{
+  @Override
+   public String name(){ return "Ravi"; }
+   @Override
+   public void sayHello(){
+       System.out.println("Namaste, "+name()+"!");
+   }
+}
+class ChinesePerson implements Greeting{
+  @Override
+   public String name(){ return "Shiva"; }
+   @Override
+   public void sayHello(){
+       System.out.println("Ni hau, "+name()+"!");
+   }
+}
+
+public class Test{
+    public static void main(String[] args){
+       EnglishPerson e=new EnglishPerson();
+       HindiPerson h=new HindiPerson();
+       ChinesePerson c=new ChinesePerson();
+       e.sayHello();
+       h.sayHello();
+       c.sayHello();
+    }
+}
+
+
+Private methods: (Java 9+)
+They can not be access/inherited outside the interface
+They are helping static and default methos to share code.
+*Can not be abstract
+
+interface Payment{
+   void process(double amount);
+   default void processWithTax(double amount){
+      double withTax = applyTax(amount);
+      validateAmount(withTax);
+      process(withTax);
+   }
+   private double applyTax(double amount){
+      return amount*1.18;
+   }
+   private void validateAmount(double amount){
+      if(amount <= 0) throw new IllegalArgumentException("Invalid Amount");
+  }
+}
+class Buy implements Payment{
+  @Override
+  public void process(double amount){
+     System.out.println("Pay this amount "+amount);
+  }
+}
+public class Test{
+    public static void main(String[] args){
+        Buy b=new Buy();
+        b.processWithTax(1000);
+    }
+}
+
+
+static methods (public, Java 8+)
+
+InterfaceName.method();
+implicitly public static.
+Not inherited by subinterfaces or implementing classes 
+can not be default, abstract.
+Useful for utility /factory methods associated with the interfaces.
+
+interface Comparator<T>{
+   int compare(T a, T b);
+   static <T> Comparator<T> naturalOrder(){
+      return (a,b) ->((Comparable<T> a).compareTo(b);
+   }
+}
+
+public class Test{
+    public static void main(String[] args){
+           Comparator<String> cmp = Comparator.naturalOrder();        
+    }
+}
+
+
+Interface fields - constants only
+Any field/member declared in an interface is implicitly public, static, final
+Must be initialized at declaration
+Accessed as InterfaceName.field
+we must assign a value to avoid null/0;
+
+interface MathConstants{
+    double PI=3.141592;
+    int MAX_INT = Integer.MAX_VALUE; 
+    String length = "KMS";
+}
+class Calc implements MathConstants{
+    void display(){
+        System.out.println(length);
+    }
+}
+public class Test{
+    public static void main(String[] args){
+         Calc c=new Calc();
+         c.display();
+         System.out.println(MathConstants.MAX_INT);
+    }
+}
+
+Multiple Inheritance:
+Java class can inherit multiple inheritance using multiple interfaces
+This avoids "Diamond problem".
+
+interface Flyable{
+   void fly();
+}
+interface Swimable{
+    void swim();
+}
+interface Walkable{
+    void walk();
+}
+class Duck implements Flyable, Swimable, Walkable{
+   @Override public void fly(){ System.out.println("Duck can fly"); }
+   @Override public void swim(){ System.out.println("Duck can swim"); }
+   @Override public void walk(){ System.out.println("Duck can walk"); }
+}
+
+public class Test{
+    public static void main(String[] args){
+          Flyable f=new Duck();
+          Swimable s=new Duck();
+          Walkable w=new Duck();
+          f.fly();
+          s.swim();
+          w.walk();
+    }
+}
+
+Interface extending another interfaces
+A class implementing AB must implement methods from A,B and AB. 
+interfaces build chains of obligations just like abstract classes.
+
+Case A:
+interface AB extends A,B{
+   void methodAB();
+}
+it follows A first and B next 
+
+Case B:
+interface AB extends B,A{
+   void methodAB();
+}
+if follows B first and A next
+
+interface A{
+   void methodA();
+}
+interface B{
+   void methodB();
+}
+interface AB extends A,B{
+   void methodAB();
+}
+class Demo implements AB{
+  @Override
+   public void methodA(){
+      System.out.println("This is from methodA");
+   }
+   @Override
+   public void methodB(){
+      System.out.println("This is from methodB");
+   } 
+  @Override
+   public void methodAB(){
+      System.out.println("This is from methodAB");
+   }
+}
+public class Test{
+    public static void main(String[] args){
+      A a=new Demo();
+      B b=new Demo();
+      AB ab=new Demo();
+       a.methodA();
+       b.methodB();
+       ab.methodAB();
+    }
+}
+
+The diamond problem and default method conflicts
+interface A{
+   default void hello(){
+        System.out.println("This is from Interface A");
+   } 
+}
+interface B extends A{
+   @Override
+   default void hello(){
+        System.out.println("This is from Interface B");
+   } 
+}
+class AB implements B{
+
+}
+
+public class Test{
+    public static void main(String[] args){
+       AB a=new AB();
+       a.hello();
+    }
+}
+
+class can inherit from interface and also classes.
+Class methods always wins to ensure legacy class heirachies.
+class A{
+   void hello(){
+        System.out.println("This is from class A");
+   } 
+}
+interface B{
+   default void hello(){
+        System.out.println("This is from Interface B");
+   } 
+}
+class AB extends A implements B{
+    public void hello(){
+       System.out.println("This is from AB");
+    }
+}
+
+public class Test{
+    public static void main(String[] args){
+       AB a=new AB();
+       a.hello();
+    }
+}
+
+Function interfaces and Lambda 
+Function interfaces has exactly one abstract method.
+
+Lambda function are also called as anonymous functions. which returns only one value
+@FunctionalInterface annotation which executes at compile time to make sure the Interface has only one method.
+
+@FunctionalInterface
+interface Calculator{
+    int apply(int a,int b);
+}
+public class Test{
+    public static void main(String[] args){
+       Calculator add = (a,b) -> a+b;
+       Calculator diff = (a,b) -> a-b;
+       System.out.println(add.apply(5,8));
+       System.out.println(diff.apply(15,8));
+    }
+}
+
+Lambda & Polymorphism:
+Lambda works only on functional interfaces 
+@FunctionalInterface
+interface Calculator{
+    int apply(int a,int b);
+}
+public class Test{
+    public static void main(String[] args){
+       Calculator add = new Calculator(){
+          @Override
+          public int apply(int a,int b){
+             return a+b;
+          }
+        };
+       System.out.println(add.apply(5,8));
+    }
+}
+
+In FunctionalInterface we must have only one abstract method, but we can have default and static methods. default method can be overridden also.
+
+@FunctionalInterface
+interface Transformer{
+   String transform(String input);
+   default Transformer chain(Transformer next){
+       return input-> next.transform(this.transform(input));
+   }
+   static Transformer identity(){
+         return s->s;
+    }
+}
+public class Test{
+    public static void main(String[] args){
+       Transformer t = new Transformer(){
+          @Override
+          public String transform(String input){
+             return  "Hello";
+          }
+        };
+       System.out.println(t.chain(t));
+    }
+}
+
+Sealed Interface (Java 17+):
+A sealed interface restricts which classes may implement it.
+This is called closed polymorphism.
+Permitted subclasses must be:
+final - cannot be further extended
+sealed - continues the restriction 
+non-sealed - reopens the class to extension by anyone 
+
+public sealed interface Shape permits Circle, Rectangle, Triangle{
+     void display();
+}
+final class Circle implements Shape{
+     @Override
+     public void display(){
+         System.out.println("Cirlce is a shape");
+     }
+}
+final class Rectangle implements Shape{
+     @Override
+ public void display(){
+         System.out.println("Rectangle is a shape");
+     }
+}
+final class Triangle implements Shape{
+     @Override
+ public void display(){
+         System.out.println("Triangle is a shape");
+     }
+}
+class Ameba implements Shape{
+ public void display(){
+         System.out.println("Ameba is a shape");
+     }
+}
+
+What is the difference between abstract class and Interfaces
+Interface: Multiple Inheritance, have abstract methods, constant, default, staic, private methods, FunctionalInterfaces and Lambda functions
+Abstract class: Multiple inheritance is not allowed, can have both abstract and implemented methods, We don't have default and private/static methods 

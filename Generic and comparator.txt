@@ -1,0 +1,232 @@
+Vectors (Java 1.0): Dynamic Array, Synchronized 
+
+Collections:
+
+List: ArrayList (Dynamic Array) , LinkedList (Double linked list/queue), Stack (Queue/linkedlist)
+Set: HashSet(Hashtable), LinkedHashSet (linkedlist), TreeSet (Red-black)
+Queue: PriorityQueue
+Deque: ArrayQueue
+
+Map (Key-value): HashMap, LinkedHashMap, TreeMap
+
+Collections utility class methods:
+Collections.sort(list) //Natural ordering
+Collections.sort(list,comparator); //customized ordering
+Collections.shuffle(list);
+Collections.reverse(list);
+Collections.max(list);
+Collections.min(list);
+
+
+A = 10,
+B = 20,
+0 when both are same
+-ve value a > b
++ve value a < b
+Comparable Vs. Comparator
+
+Comparable is an interface which needs to be implemented by a class.
+int compareTo(T other){
+
+}
+When to use: if the objects compared based on natural ordering using one class reference.
+Fit: TreeSet, TreeMap, Collections.sort()
+
+
+import java.util.*;
+public class ComparableDemo{
+   static class Employee implements Comparable<Employee>{
+       private final int id;
+       private final String name;
+       private final String dept;
+       private final double salary;
+       public Employee(int id,String name, String dept, double salary){
+          this.id = id;
+          this.name = name;
+          this.dept = dept;
+          this.salary = salary;
+       }
+       @Override
+       public int compareTo(Employee other){
+            return Integer.compare(this.id, other.id);
+        }
+       public int getId(){ return id; }
+       public String getName(){ return name; }
+       public String getDept(){ return dept; }
+       public double getSalary(){ return salary; }
+       
+       @Override
+       public boolean equals(Object o){
+          if(this == o) return true;
+          if(!(o instanceof Employee)) return false;
+          return id == ((Employee) o).id;
+       }
+       @Override
+       public String toString(){
+           return String.format("Employee: (id = %d, name=%s, dept= %s, salary = %.2f",id,name,dept,salary);
+       }
+     }
+    public static void main(String[] args){
+        List<Employee> employees = new ArrayList<>(List.of(
+           new Employee(5,"Ravi", "Mech", 15000),   
+           new Employee(3,"Hari", "Account", 25000),
+           new Employee(7,"Ravi", "Account", 45000),
+           new Employee(2,"Sai", "Mech", 5000)));
+        System.out.println("The original list");
+        employees.forEach(System.out::println);   
+
+       Collections.sort(employees);     
+        System.out.println("After Collections.sort list");
+        employees.forEach(System.out::println);  
+
+       Collections.shuffle(employees); 
+        System.out.println("After Collections.shuffle list");
+        employees.forEach(System.out::println);  
+ 
+       TreeSet<Employee> tree = new TreeSet<>(employees);
+        System.out.println("After list converted to TreeSet list");
+        tree.forEach(System.out::println);  
+
+   }
+}
+
+
+
+Comparator is a separate class method / lambda
+int compare(T a, T b){
+
+}
+When to use: if the objects compared based on Multiple ordering possible.
+TreeSet(comparator);
+TreeMap(comparator);
+List.sort(comparator);
+
+import java.util.*;
+public class ComparatorDemo{
+   static class Employee{
+       private final int id;
+       private final String name;
+       private final String dept;
+       private final double salary;
+       public Employee(int id,String name, String dept, double salary){
+          this.id = id;
+          this.name = name;
+          this.dept = dept;
+          this.salary = salary;
+       }
+       public int getId(){ return id; }
+       public String getName(){ return name; }
+       public String getDept(){ return dept; }
+       public double getSalary(){ return salary; }       
+       @Override
+       public String toString(){
+           return String.format("Employee: (id = %d, name=%s, dept= %s, salary = %.2f",id,name,dept,salary);
+       }
+     }
+    public static void main(String[] args){
+        List<Employee> employees = new ArrayList<>(List.of(
+           new Employee(5,"Ravi", "Mech", 15000),   
+           new Employee(3,"Hari", "Account", 25000),
+           new Employee(7,"Ravi", "Account", 45000),
+           new Employee(2,"Sai", "Mech", 5000)));
+        System.out.println("The original list");
+        employees.forEach(System.out::println);   
+
+        System.out.println("The Sort list based on salary in ascending");
+        Comparator<Employee> bySalaryAsc = new Comparator<Employee>(){
+          @Override
+          public int compare(Employee a,Employee b){
+               return Double.compare(a.getSalary(),b.getSalary());
+          }
+         };
+         List<Employee> copy1=new ArrayList<>(employees);
+         copy1.sort(bySalaryAsc);
+         copy1.forEach(System.out::println);  
+
+        System.out.println("The Sort list based on salary in Descending");
+        Comparator<Employee> bySalaryDsc = new Comparator<Employee>(){
+          @Override
+          public int compare(Employee a,Employee b){
+               return Double.compare(b.getSalary(),a.getSalary());
+          }
+         };
+         List<Employee> copy2=new ArrayList<>(employees);
+         copy2.sort(bySalaryDsc);
+         copy2.forEach(System.out::println);
+
+        System.out.println("The Sort list based on name using lambda");
+         List<Employee> copy3=new ArrayList<>(employees);
+         copy3.sort((a,b)->a.getName().compareTo(b.getName()));
+         copy3.forEach(System.out::println);
+
+        System.out.println("Chain comparators to Sort list based on departments Asc, Salary in desc, name in Asc");
+         List<Employee> copy4=new ArrayList<>(employees);
+   copy4.sort(Comparator.comparing( Employee::getDept).thenComparing( Employee::getSalary, Comparator.reverseOrder()).thenComparing(Employee::getName));
+         copy4.forEach(System.out::println);
+
+   }
+}
+
+
+What are Generics?
+Generics enables parameterized types- classes, interfaces and methods.
+At compilation the compiler automatically converts it type based on value.
+
+This is without Generics
+List list = new ArrayList(); //Hari , 10
+list.add("Hari");
+list.add(10);
+String s=list.get(0);
+String s=(String)list.get(1);  //Error
+
+
+After Generic:
+class Box<T>{ //Box is a generic class
+   private T value;  //value is a generic field/member
+   public void set(T value) { this.value = value; }
+   public T get(){ return value; } //get is a generic method
+   public Boolean isEmpty(){  return value==null; }
+}
+public class Test{
+    public static void main(String[] args){
+         Box<String> sb=new Box<>(); 
+         sb.set("Ravi");
+         String s=sb.get();
+         System.out.println(s);
+         Box<Integer> sd=new Box<>(); //From Java 7+, Diamond Operator
+         sd.set(10);
+         int si=sd.get();
+         System.out.println(si);
+   }
+}
+
+Example 2:
+import java.util.*;
+class Util{
+   public static <T> T firstOrNull(List <T> list){
+        return list.isEmpty() ? null : list.get(0);
+   }
+   public static <T> void swap(T[] arr, int i, int j){
+       T temp=arr[i];
+       arr[i]=arr[j];
+       arr[j]=temp;
+   }
+}
+
+public class Test{
+    public static void main(String[] args){
+           List<String> names = List.of("Ravi","Hari","Sai", "Praneeth");
+           String first1 = Util.<String>firstOrNull(names);
+           String first2 = Util.firstOrNull(names);
+           Integer[] nums= {1,2,3};
+           Util.swap(nums,0,2);
+           System.out.println(first1);
+           System.out.println(first2);
+           for(int val:nums)
+                  System.out.println(val);
+   } 
+}
+
+
+
+

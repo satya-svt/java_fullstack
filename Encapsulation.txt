@@ -1,0 +1,343 @@
+What is Encapsulation?
+Encapsulation is a mechanism of building a data and its behaviour using methods. 
+Give more security to the data.
+
+Ex. Every class in java is an example for encapsulation.
+
+How Encapsulation is implemented?
+Access modifiers (Private, Protected, Public).
+Getter/Setter methods (Controlled access)
+Immutable fields
+Defensive copying
+
+Why we need encapsulation?
+1. Protecting invariants
+2. Implementation freedom.
+3. Preventing misue
+4. Loose coupling
+
+Example 1:
+class Person{
+   private String name;
+   private int age;
+   public void setName(String name){
+       if(name == null || name.isBlank())
+          throw new IllegalArgumentException("Name can't be Empty");
+       this.name = name;
+   }
+   public void setAge(int age){
+       if(age < 0 || age > 150)
+          throw new IllegalArgumentException("Give a valid age");
+       this.age = age;
+   }
+   public String getName(){ return name; }
+   public int getAge(){ return age; }
+}
+
+
+Is setter mandate: No, client wants to change the field value then setter is required.
+Example 2:
+class UserId{
+   private final int value;
+   UserId(int value){
+      this.value = value;
+   }
+   public int getValue(){ return value;}
+}
+
+Getters can return computed values:
+Example 3:
+class Rectangle{
+   private final int width,height;
+   Rectangle(int width,int height){
+      this.width=width;
+      this.height = height;
+   }
+   public int getWidth(){ return width; }
+   public int getHeight(){ return height; }
+   public int getArea(){ return width*height; }
+   public int getPerimeter(){  return 2*(width + height); }
+}
+
+Immutability: A strongest form of Encapsulation.
+all fields are final,
+no setters
+and constructors are fully initialized.
+Invariants are guaranteed forever because the object can never change.
+Example 4:
+final class Money{
+   private final String currency;
+   private final int cents;
+   Money(String currency, int cents){
+     if(currency == null || currency.isBlank())
+         throw new IllegalArgumentException("Currency Required");
+     if(cents < 0) throw new IllegalArgumentException("Negative Amount");
+     this.currency = currency;
+     this.cents = cents;
+   }
+   public String getCurrency(){ return currency;}
+   public int getCents(){ return cents;}
+   public Money plus(Money other){
+      if(!currency.equals(other.currency))
+         throw new IllegalArgumentException("Currency mismatch");
+      return new Money(currency, cents + other.cents);
+    }   
+    @Override 
+    public boolean equals(Object o){
+        return o instanceof Money m && m.cents == cents && m.currency .equals(currency);
+    }
+    @Override
+    public int hashCode(){
+       return Long.hashCode(cents)*31 + currency.hashCode(); }
+    @Override
+     public String toString(){
+           return cents/100.0 + " "+ currency; }
+}
+
+public class Test{
+    public static void main(String[] args){
+        Money m= new Money("INR",100);
+        Money n = new Money("INR",100).plus(new Money("INR",200));
+        System.out.println(m.getCurrency());
+        System.out.println(m.getCents());
+        m.plus(new Money("INR", 200));
+        System.out.println(m.getCurrency());
+        System.out.println(m.getCents()); //expecting 300 but we got 100 only
+        System.out.println(n.getCurrency());
+        System.out.println(n.getCents()); //as expected we got 300
+        System.out.println(m.equals(n));
+        System.out.println(m.hashCode() + "  " + n.hashCode());
+        System.out.println(m.toString() + "  " + n.toString());        
+    }
+}
+
+Encapsulation and inheritance: Deadly relationship.
+
+Private fields are not inherited to subclasses. Protected fields can be inherited to the subclasses. 
+
+protected fields are inherited to the subclasses. and If you change the name in the parent class then fields in subclasses will break. Any package can also bypass validation by writing directly to the field.
+Better: private fields + protected methods.
+
+class Dimension{
+   private double width;
+   public double getWidth(){ return width;}
+   protected void setWidth(double width){
+      if(width <= 0) throw new IllegeArgumentException("Width must be positive");
+      this.width = width;
+  }
+}
+
+now subclasses can modify the value. but not to the classes outside the package.
+
+
+if class is final and methods are protected can it be accessed to their subclass or not.
+Yes.
+
+final class has protected method. Can it be overridden by subclass method or not.
+No, bypass invariants. It actually breaks the contract between parent and child.
+
+Encapsulation to provide more security what action required:
+1. final fields for identity, never changes
+2. private fields- no direct access to the outside class
+3. No Setter - All mutation goes through the Constructor
+3. Defensive copy
+4. Validation inside the constructor.
+5. Read only accessors using getters.
+
+What are the four pillars in the Encapsulation:
+1. Encapsulation
+2. Abstraction
+3. Inheritance
+4. Polymorphism
+
+What is the difference between Error and Exception.
+Error: Not following the syntax structure then we get Errors. at compile time
+Exception: Runtime error from a error free code.  at runtime
+Exceptions can be handled by developer. 
+
+Checked and Unchecked
+Checked Exception: Compiler forces to handle or declare them.
+Uncheck Exception: Not forced by the compiler they signal programming errors.
+
+try{
+   //code that might give Exception
+}catch(ExceptionType1 e){
+   //handle the exception
+}
+catch(ExceptionType2 e){
+   //handle the exception
+}
+....
+catch(ExceptionTypen e){
+   //handle the exception
+}
+finally{
+   //always runs
+}
+
+1. try block will execute when there is no exception
+2. JVM search for a matching exception in catch when exception encountered
+3. First matching catch runs
+4. finally will always works irrespective of exception encountered or not.
+
+
+public class Test{
+    public static void main(String[] args){
+       Scanner sc=new Scanner(System.in);
+       try{
+       		int a=sc.nextInt();
+       		int b=sc.nextInt();
+		System.out.println(a/b);
+       }
+       catch(ArithmeticException e){
+               System.out.println(e.getMessage());
+       }
+       catch(Exception e){
+        System.out.println(e.getMessage());
+       }
+       finally{
+          System.out.println("I always works");
+       }
+    }
+}
+
+
+
+public class Test{
+    public static void main(String[] args){
+        String str = null;
+        try{
+        System.out.println(str+" "+str.length());
+        }
+        catch(NullPointerException e){
+             str = "Hari";
+             System.out.println(str+" "+str.length());
+         }
+    }
+}
+
+public class Test{
+    public static void main(String[] args){
+      int a[]= new int[]{10,20,30};
+      try{
+           System.out.println(a[5]);
+       }
+       catch(ArrayIndexOutOfBoundsException e){
+           System.out.println(e.getMessage());
+        }
+    }
+}
+
+import java.util.Scanner;
+public class Test{
+    public static void main(String[] args){
+       Scanner sc = new Scanner(System.in);
+       try{
+       int a = Integer.parseInt(sc.nextLine());
+       System.out.println(a);
+       }
+       catch(NumberFormatException e){
+           System.out.println(e.getMessage());
+       }
+    }
+}
+
+
+What is the difference between throw and throws.
+throw is actually used to return an instance exception inside the method
+throws declares a method may through a exception. they're written in method signature itself.
+
+Example for throw:
+import java.util.Scanner;
+public class Test{
+    public static void main(String[] args){
+       Scanner sc = new Scanner(System.in);
+       int age = sc.nextInt();
+       if(age < 0) {
+           throw new IllegalArgumentException("Age must be greater than 0");
+        }
+        else{
+           System.out.println(age);
+        }
+    }
+}
+
+Example for Throws:
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.FileNotFoundException;
+class FileDemo{
+   public void readAndPrint(String path) throws IOException{
+        FileReader fr = new FileReader(path);
+        BufferedReader br = new BufferedReader(fr);
+        String line;
+        while((line = br.readLine())!=null){
+            System.out.println(line);
+        }
+        br.close();
+        fr.close();
+   }
+}
+public class Test{
+    public static void main(String[] args)throws IOException{
+        FileDemo fd = new FileDemo();
+        String st = "abc.txt";
+        fd.readAndPrint(st);
+    }
+}
+
+in abc.txt:
+Ravi
+Hari
+Arun
+Sai
+
+in Throwable class we have methods:
+getMessage()  the detail message
+getCause() the underlying exception or null
+getStackTrace() Array of stackTraceElements
+printStackTrace() prints the System.err
+
+
+Can we create our own Exception?
+Yes, we can customize Exception. Checked and unchecked also
+class InsufficientFundException extends Exception{  //Checked customized Exception
+   private final double shortFall;
+   public InsufficientFundException(String message, double shortFall){
+       super(message);
+       this.shortFall = shortFall;
+   }
+   public double getBalance() { return shortFall; }
+}
+class BankAccount{
+    private double balance;
+     BankAccount(double balance){
+         this.balance = balance;
+      }
+
+     public double getBalance(){ return balance; }
+      public void withdraw(double amount) throws InsufficientFundException{
+         if(amount < 0) throw new IllegalArgumentException("Amount must be positive");
+         if(amount > balance){
+             double shortfall = amount-balance;
+             throw new InsufficientFundException("Insufficient account balance with shortfall of "+shortfall,shortfall);
+         }
+         balance -= amount;
+     }
+
+}
+public class Test{
+    public static void main(String[] args){
+         BankAccount b=new BankAccount(1000);
+         try{
+         System.out.println(b.getBalance());
+         b.withdraw(-100);
+         System.out.println(b.getBalance());
+         }
+         catch(InsufficientFundException e){
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
